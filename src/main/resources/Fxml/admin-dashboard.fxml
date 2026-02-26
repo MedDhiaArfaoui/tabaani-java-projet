@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="680.0" prefWidth="1000.0" styleClass="root" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AdminDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="navbar" prefHeight="72.0">
+            <children>
+                <Label styleClass="login-title" text="TABAANI · Administration" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#handleRetour" styleClass="dashboard-button" text="Retour Accueil" />
+            </children>
+            <padding>
+                <Insets left="24.0" right="24.0" />
+            </padding>
+        </HBox>
+    </top>
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" styleClass="tab-pane-admin">
+            <tabs>
+                <Tab text="📊 Dashboard">
+                    <VBox alignment="TOP_CENTER" spacing="24.0">
+                        <HBox alignment="CENTER" spacing="24.0">
+                            <VBox fx:id="cardPosts" styleClass="admin-stat-card" minWidth="180" prefHeight="110">
+                                <Label fx:id="lblPostsCount" styleClass="admin-stat-value" text="0" />
+                                <Label style="-fx-text-fill: #888; -fx-font-size: 14;" text="Publications" />
+                            </VBox>
+                            <VBox fx:id="cardComments" styleClass="admin-stat-card" minWidth="180" prefHeight="110">
+                                <Label fx:id="lblCommentsCount" styleClass="admin-stat-value" text="0" />
+                                <Label style="-fx-text-fill: #888; -fx-font-size: 14;" text="Commentaires" />
+                            </VBox>
+                            <VBox fx:id="cardHashtags" styleClass="admin-stat-card" minWidth="180" prefHeight="110">
+                                <Label fx:id="lblHashtagsCount" styleClass="admin-stat-value" text="0" />
+                                <Label style="-fx-text-fill: #888; -fx-font-size: 14;" text="Hashtags" />
+                            </VBox>
+                        </HBox>
+                        <Button mnemonicParsing="false" onAction="#refreshAll" styleClass="dashboard-button" text="Rafraîchir" />
+                        <padding>
+                            <Insets bottom="30.0" left="24.0" right="24.0" top="24.0" />
+                        </padding>
+                    </VBox>
+                </Tab>
+                <Tab text="📝 Publications">
+                    <VBox alignment="TOP_LEFT" spacing="12.0">
+                        <TableView fx:id="postsTable" prefHeight="450.0">
+                            <columns>
+                                <TableColumn fx:id="colPostId" prefWidth="55" text="ID" />
+                                <TableColumn fx:id="colPostContent" prefWidth="400" text="Contenu" />
+                                <TableColumn fx:id="colPostDate" prefWidth="130" text="Date" />
+                                <TableColumn fx:id="colPostAction" prefWidth="110" text="Action" />
+                            </columns>
+                        </TableView>
+                        <Button mnemonicParsing="false" onAction="#refreshAll" styleClass="dashboard-button" text="Rafraîchir" />
+                        <padding>
+                            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                        </padding>
+                    </VBox>
+                </Tab>
+                <Tab text="💬 Commentaires">
+                    <VBox alignment="TOP_LEFT" spacing="12.0">
+                        <TableView fx:id="commentsTable" prefHeight="450.0">
+                            <columns>
+                                <TableColumn fx:id="colCommentId" prefWidth="55" text="ID" />
+                                <TableColumn fx:id="colCommentPostId" prefWidth="70" text="Post ID" />
+                                <TableColumn fx:id="colCommentContent" prefWidth="300" text="Contenu" />
+                                <TableColumn fx:id="colCommentUser" prefWidth="100" text="Utilisateur" />
+                                <TableColumn fx:id="colCommentDate" prefWidth="120" text="Date" />
+                                <TableColumn fx:id="colCommentAction" prefWidth="100" text="Action" />
+                            </columns>
+                        </TableView>
+                        <Button mnemonicParsing="false" onAction="#refreshAll" styleClass="dashboard-button" text="Rafraîchir" />
+                        <padding>
+                            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                        </padding>
+                    </VBox>
+                </Tab>
+                <Tab text="# Hashtags">
+                    <VBox alignment="TOP_LEFT" spacing="16.0">
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <TextField fx:id="newHashtagField" promptText="Nouveau hashtag..." styleClass="text-field" prefWidth="200" />
+                            <Button mnemonicParsing="false" onAction="#handleAddHashtag" styleClass="dashboard-button" text="Ajouter" />
+                        </HBox>
+                        <TableView fx:id="hashtagsTable" prefHeight="400.0">
+                            <columns>
+                                <TableColumn fx:id="colHashtagName" prefWidth="200" text="Hashtag" />
+                                <TableColumn fx:id="colHashtagCount" prefWidth="100" text="Occurrences" />
+                                <TableColumn fx:id="colHashtagAction" prefWidth="110" text="Action" />
+                            </columns>
+                        </TableView>
+                        <Button mnemonicParsing="false" onAction="#refreshAll" styleClass="dashboard-button" text="Rafraîchir" />
+                        <padding>
+                            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                        </padding>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+        <padding>
+            <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+        </padding>
+    </center>
+</BorderPane>
